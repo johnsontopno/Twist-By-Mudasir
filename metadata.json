@@ -1,0 +1,6 @@
+{
+  "name": "Kaya & Loom — Boutique Schema, Storefront & WhatsApp Commerce",
+  "description": "Clothing boutique storefront with gender, age, and size filtering, direct WhatsApp ordering, public cancellation policy, and an owner management portal for orders, chat, catalog, refunds, and store billing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

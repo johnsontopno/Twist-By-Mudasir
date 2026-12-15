@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Twist by Mudasir — Clothing Store, Storefront &amp; WhatsApp Commerce</title>
+    <meta
+      name="description"
+      content="Twist by Mudasir clothing storefront with gender, age, and size filtering, 3D AI model viewer, direct WhatsApp ordering, public cancellation policy, and owner management portal."
+    />
+    <meta property="og:title" content="Twist by Mudasir — Clothing Store, Storefront &amp; WhatsApp Commerce" />
+    <meta
+      property="og:description"
+      content="Browse women's, men's, teens', and kids' outfits at Twist by Mudasir by age and size. Place orders or chat directly on WhatsApp with no customer login needed."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/index.css" />
+  </head>
+  <body class="min-h-screen flex flex-col bg-[#FBF9F6] text-[#1C1B18] dark:bg-[#090A0B] dark:text-[#EDEAE4] antialiased selection:bg-[#2F4F42]/15 dark:selection:bg-[#9DC3B2]/20 transition-colors">
+
+    <!-- ====================================================================== -->
+    <!-- TOP BAR NAVIGATION (CUSTOMER STOREFRONT — NO LOGIN NEEDED)             -->
+    <!-- ====================================================================== -->
+    <header class="sticky top-0 z-40 border-b border-stone-200 dark:border-zinc-800 bg-[#FBF9F6]/95 dark:bg-[#090A0B]/95 backdrop-blur-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+        <!-- [PICTURE] & [PARAGRAPH] Shop logo and brand name -->
+        <a
+          href="/index.html"
+          id="brand-name-link"
+          class="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0"
+        >
+          <img
+            src="/assets/aistudio/WhatsApp_Image_2026-12-12_at_10.05.02_AM_f5b725db.jpeg"
+            alt="Twist by Mudasir Clothing Store Logo"
+            class="h-10 w-10 rounded-full object-cover border border-stone-300 dark:border-zinc-700 bg-black shrink-0"
+          />
+          <span id="brand-name-text" class="font-display text-xl sm:text-2xl font-semibold tracking-tight text-stone-900 dark:text-stone-100">
+            Twist by Mudasir
+          </span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-stone-600 dark:text-zinc-400">
+          <button type="button" data-nav-gender="all" class="nav-gender-btn py-1 whitespace-nowrap shrink-0 cursor-pointer text-stone-900 dark:text-stone-100 underline underline-offset-8 decoration-2 decoration-[#2F4F42] dark:decoration-[#9DC3B2]">
+            All Outfits
+          </button>
+          <button type="button" data-nav-gender="women" class="nav-gender-btn py-1 whitespace-nowrap shrink-0 cursor-pointer hover:text-stone-900 dark:hover:text-stone-100">
+            Women
+          </button>
+          <button type="button" data-nav-gender="men" class="nav-gender-btn py-1 whitespace-nowrap shrink-0 cursor-pointer hover:text-stone-900 dark:hover:text-stone-100">
+            Men
+          </button>
+          <button type="button" data-nav-gender="kids_all" class="nav-gender-btn py-1 whitespace-nowrap shrink-0 cursor-pointer hover:text-stone-900 dark:hover:text-stone-100">
+            Kids
+          </button>
+          <a href="/policy.html" class="py-1 whitespace-nowrap shrink-0 hover:text-stone-900 dark:hover:text-stone-100">
+            Policy
+          </a>
+        </nav>
+
+        <div class="shrink-0">
+          <button
+            type="button"
+            id="open-bag-btn"
+            class="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium rounded-lg bg-[#2F4F42] text-white hover:bg-[#253F35] dark:bg-[#9DC3B2] dark:text-zinc-950 dark:hover:bg-[#8AB5A2] transition-colors whitespace-nowrap shrink-0 cursor-pointer tabular-nums"
+          >
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <span>Bag (<span id="bag-count">0</span>)</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- UTILITY BAR -->
+    <div class="border-b border-stone-200/80 dark:border-zinc-800/80 bg-[#F2EFE9]/60 dark:bg-[#101214]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-4">
+        <div class="flex md:hidden items-center gap-2 overflow-x-auto">
+          <button type="button" data-nav-gender="all" class="nav-gender-mobile px-2.5 py-1 text-xs font-medium rounded whitespace-nowrap shrink-0 cursor-pointer bg-white dark:bg-zinc-800 text-stone-900 dark:text-stone-100">All</button>
+          <button type="button" data-nav-gender="women" class="nav-gender-mobile px-2.5 py-1 text-xs font-medium rounded whitespace-nowrap shrink-0 cursor-pointer text-stone-600 dark:text-zinc-400">Women</button>
+          <button type="button" data-nav-gender="men" class="nav-gender-mobile px-2.5 py-1 text-xs font-medium rounded whitespace-nowrap shrink-0 cursor-pointer text-stone-600 dark:text-zinc-400">Men</button>
+          <button type="button" data-nav-gender="kids_all" class="nav-gender-mobile px-2.5 py-1 text-xs font-medium rounded whitespace-nowrap shrink-0 cursor-pointer text-stone-600 dark:text-zinc-400">Kids</button>
+        </div>
+
+        <!-- [PARAGRAPH] Storefront helper line -->
+        <p class="hidden md:block text-xs text-stone-500 dark:text-zinc-400">
+          No login required · Order &amp; get delivery details directly on WhatsApp
+        </p>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <a
+            href="/owner.html"
+            class="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-md border border-stone-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-stone-700 dark:text-zinc-200 hover:border-stone-400 whitespace-nowrap"
+          >
+            <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Owner Login
+          </a>
+          <button
+            type="button"
+            id="theme-toggle-btn"
+            class="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-md border border-stone-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-stone-700 dark:text-zinc-200 hover:border-stone-400 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            <span id="theme-label">Dark</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================================================== -->
+    <!-- MAIN CUSTOMER STOREFRONT                                               -->
+    <!-- ====================================================================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-10">
+
+      <!-- Store Status Strip + Size Guide Button -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 py-3 rounded-xl border border-stone-200 dark:border-zinc-800 bg-[#F2EFE9] dark:bg-[#121416] text-xs">
+        <div class="flex flex-wrap items-center gap-2 text-stone-700 dark:text-zinc-300">
+          <span id="store-open-label" class="font-semibold text-stone-900 dark:text-stone-100">Boutique Open</span>
+          <span aria-hidden="true">·</span>
+          <!-- [PARAGRAPH] Opening hours text -->
+          <span id="store-status-note">Open today 10:30 AM – 8:30 PM</span>
+          <span aria-hidden="true">·</span>
+          <!-- [PARAGRAPH] Storefront announcement banner -->
+          <span id="store-banner-note" class="text-[#2F4F42] dark:text-[#9DC3B2] font-medium">
+            New Twist by Mudasir Signature Hoodies, Sweatshirts &amp; Kids Collection live with 3D AI Model View
+          </span>
+        </div>
+        <button
+          type="button"
+          id="open-size-guide-btn"
+          class="inline-flex items-center gap-1.5 text-stone-700 dark:text-zinc-300 hover:text-stone-900 dark:hover:text-white underline underline-offset-4 cursor-pointer shrink-0 whitespace-nowrap"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>
+          Size Recommender &amp; Chart
+        </button>
+      </div>
+
+      <!-- HOMEPAGE HERO BANNER -->
+      <section class="relative rounded-xl overflow-hidden border border-stone-200 dark:border-zinc-800 min-h-[260px] sm:min-h-[320px]">
+        <!-- [PICTURE] Main homepage banner image -->
+        <img
+          id="hero-picture"
+          src="/src/assets/images/boutique_hero_lookbook_1796885465776.jpg"
+          alt="Twist by Mudasir Seasonal Lookbook"
+          referrerpolicy="no-referrer"
+          onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/src/assets/images/boutique_hero_lookbook_1796885465776.jpg';}"
+          class="absolute inset-0 w-full h-full object-cover"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/15"></div>
+        <div class="relative z-10 p-6 sm:p-10 flex flex-col justify-end min-h-[260px] sm:min-h-[320px] max-w-2xl text-white space-y-3">
+          <!-- [PARAGRAPH] Hero top tagline -->
+          <p id="hero-tagline" class="text-xs font-medium tracking-wider uppercase text-stone-200">
+            Women · Men · Kids (Boys &amp; Girls) · No Login Needed
+          </p>
+          <!-- [PARAGRAPH] Hero headline -->
+          <h1 id="hero-headline" class="font-display text-3xl sm:text-5xl font-semibold leading-tight [text-wrap:balance]">
+            Signature streetwear hoodies, sweatshirts, handloom linens, and all-age outfits
+          </h1>
+          <!-- [PARAGRAPH] Hero welcome description -->
+          <p id="hero-paragraph" class="text-sm text-stone-200 max-w-xl">
+            Browse by gender, age, and size. Place your order or chat directly with our boutique on WhatsApp for personal styling, payment, and delivery details.
+          </p>
+        </div>
+      </section>
+
+      <!-- GENDER, AGE, SIZE & CATEGORY FILTERS -->
+      <section class="space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div id="gender-filter-bar" class="flex flex-wrap items-center gap-1 p-1 rounded-lg bg-[#F2EFE9] dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800"></div>
+
+          <div class="relative w-full lg:w-72">
+            <svg class="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input
+              type="text"
+              id="catalog-search-input"
+              placeholder="Search shirts, kurtis, kids sets..."
+              aria-label="Search boutique catalog"
+              class="w-full pl-9 pr-3.5 py-2 text-sm rounded-lg border border-stone-200 dark:border-zinc-800 bg-white dark:bg-[#121416] text-stone-900 dark:text-stone-100 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-[#2F4F42]/30 dark:focus:ring-[#9DC3B2]/30"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
+            <span class="text-xs font-medium text-stone-500 dark:text-zinc-400 shrink-0 mr-1">Age:</span>
+            <div id="age-filter-bar" class="flex items-center gap-1.5"></div>
+          </div>
+
+          <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
+            <span class="text-xs font-medium text-stone-500 dark:text-zinc-400 shrink-0 mr-1">Size:</span>
+            <div id="size-filter-bar" class="flex items-center gap-1.5"></div>
+          </div>
+        </div>
+
+        <div id="category-filter-bar" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+      </section>
+
+      <!-- ACTIVE SIZE / FIT FILTER SUMMARY -->
+      <div id="active-fit-summary" class="hidden px-4 py-3 rounded-xl border border-[#2F4F42]/25 dark:border-[#9DC3B2]/25 bg-[#F2EFE9]/80 dark:bg-[#121416] items-center justify-between gap-3 text-xs">
+        <p id="active-fit-summary-text" class="text-stone-700 dark:text-zinc-300 font-medium"></p>
+        <button type="button" id="clear-size-summary-btn" class="px-3 py-1 rounded-md border border-stone-300 dark:border-zinc-700 text-stone-700 dark:text-zinc-200 hover:bg-white dark:hover:bg-zinc-800 cursor-pointer shrink-0">Show All Sizes</button>
+      </div>
+
+      <!-- PRODUCT CATALOG GRID -->
+      <section id="catalog-grid" class="grid grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7"></section>
+
+      <div id="catalog-empty" class="hidden p-12 text-center rounded-xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-[#121416] space-y-3">
+        <p class="text-base font-medium text-stone-900 dark:text-stone-100">
+          No outfits match these gender, age, or size filters
+        </p>
+        <button
+          type="button"
+          id="reset-filters-btn"
+          class="px-4 py-2 text-xs font-medium rounded-lg border border-stone-300 dark:border-zinc-700 text-stone-800 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-zinc-900 cursor-pointer"
+        >
+          Show All Outfits
+        </button>
+      </div>
+    </main>
+
+    <!-- ====================================================================== -->
+    <!-- CLEAN CUSTOMER FOOTER (NO ORDER TRACKING ON CUSTOMER SITE)             -->
+    <!-- ====================================================================== -->
+    <footer class="border-t border-stone-200 dark:border-zinc-800 bg-[#F2EFE9]/50 dark:bg-[#0D0E10] mt-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-stone-500 dark:text-zinc-400">
+        <div class="flex items-center gap-3">
+          <img
+            src="/assets/aistudio/WhatsApp_Image_2026-12-12_at_10.05.02_AM_f5b725db.jpeg"
+            alt="Twist by Mudasir Clothing Store Logo"
+            class="h-11 w-11 rounded-full object-cover border border-stone-300 dark:border-zinc-700 bg-black shrink-0"
+          />
+          <div class="space-y-0.5">
+            <p id="footer-store-name" class="font-display text-base font-semibold text-stone-800 dark:text-stone-200">
+              Twist by Mudasir
+            </p>
+            <p id="footer-upi-line">Women · Men · Kids Apparel · UPI: twistbymudasir@okaxis</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-4">
+          <button type="button" data-nav-gender="women" class="nav-gender-footer hover:text-stone-900 dark:hover:text-stone-100 cursor-pointer">Women</button>
+          <button type="button" data-nav-gender="men" class="nav-gender-footer hover:text-stone-900 dark:hover:text-stone-100 cursor-pointer">Men</button>
+          <button type="button" data-nav-gender="kids_all" class="nav-gender-footer hover:text-stone-900 dark:hover:text-stone-100 cursor-pointer">Kids (Boys &amp; Girls)</button>
+          <a id="footer-wa-link" href="https://wa.me/919820114455" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1 hover:text-stone-900 dark:hover:text-stone-100">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            Chat on WhatsApp
+          </a>
+          <a href="/policy.html" class="hover:text-stone-900 dark:hover:text-stone-100">Cancellation Policy</a>
+          <a href="/owner.html" class="hover:text-stone-900 dark:hover:text-stone-100">Owner Login</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- SIZE RECOMMENDER MODAL (no CSS display conflict: ShopUtils.toggleOverlay handles hidden/flex) -->
+    <div id="size-guide-modal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-xs items-center justify-center p-3 sm:p-5">
+      <div class="w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-[#121416] p-5 sm:p-6 space-y-5 shadow-2xl">
+        <div class="flex items-start justify-between gap-3 border-b border-stone-100 dark:border-zinc-800 pb-4">
+          <div class="space-y-1">
+            <h3 class="font-display text-2xl sm:text-3xl font-semibold text-stone-900 dark:text-stone-100">Smart Size Recommender &amp; Chart</h3>
+            <p class="text-xs text-stone-500 dark:text-zinc-400">Enter measurements or click any row in the size chart below to select a size and preview matching outfits.</p>
+          </div>
+          <button type="button" id="close-size-guide-btn" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-stone-200 dark:border-zinc-700 text-stone-600 dark:text-zinc-300 hover:bg-stone-100 dark:hover:bg-zinc-800 cursor-pointer shrink-0">Close</button>
+        </div>
+
+        <!-- SELECTIVE CONTROLS: AGE GROUP, GENDER & FIT -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <label class="space-y-1">
+            <span class="font-medium text-stone-600 dark:text-zinc-400">Age Group</span>
+            <select id="size-age-select" class="w-full px-3 py-2 rounded-lg border border-stone-200 dark:border-zinc-800 bg-[#FBF9F6] dark:bg-zinc-900 text-stone-900 dark:text-stone-100">
+              <option value="all">All Ages (Auto)</option>
+              <option value="adult" selected>Adults (18+)</option>
+              <option value="teens">Teens (13–17 yrs)</option>
+              <option value="kids">Kids (5–12 yrs)</option>
+              <option value="toddler">Toddlers (0–4 yrs)</option>
+            </select>
+          </label>
+          <label class="space-y-1">
+            <span class="font-medium text-stone-600 dark:text-zinc-400">Gender / Style</span>
+            <select id="size-gender-select" class="w-full px-3 py-2 rounded-lg border border-stone-200 dark:border-zinc-800 bg-[#FBF9F6] dark:bg-zinc-900 text-stone-900 dark:text-stone-100">
+              <option value="all">All Genders</option>
+              <option value="women">Female (Women)</option>
+              <option value="men">Male (Men)</option>
+              <option value="girls">Kids · Girl</option>
+              <option value="boys">Kids · Boy</option>
+              <option value="unisex">Unisex</option>
+            </select>
+          </label>
+          <label class="space-y-1">
+            <span class="font-medium text-stone-600 dark:text-zinc-400">Preferred Fit</span>
+            <select id="size-fit-select" class="w-full px-3 py-2 rounded-lg border border-stone-200 dark:border-zinc-800 bg-[#FBF9F6] dark:bg-zinc-900 text-stone-900 dark:text-stone-100">
+              <option value="regular" selected>Regular Tailored Fit</option>
+              <option value="relaxed">Relaxed / Oversized (+1 size)</option>
+              <option value="slim">Slim / Fitted</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- BODY MEASUREMENTS: HEIGHT, WEIGHT, CHEST, WAIST -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+          <label class="space-y-1">
+            <span class="text-stone-600 dark:text-zinc-400">Height (cm)</span>
+            <input type="number" min="70" max="220" id="size-height-input" value="170" class="w-full px-3 py-2 rounded-lg border border-stone-200 dark:border-zinc-800 bg-[#FBF9F6] dark:bg-zinc-900 tabular-nums" />
+          </label>
+          <label class="space-y-1">
+            <span class="text-stone-600 dark:text-zinc-400">Weight (kg)</span>
+            <input type="number" min="8" max="160" id="size-weight-input" value="65" class="w-full px-3 py-2 rounded-lg border border-stone-200 dark:border-zinc-800 bg-[#FBF9F6] dark:bg-zinc-900 tabular-nums" />
+          </label>
+          <label class="space-y-1">
+            <span class="text-stone-600 dark:text-zinc-400">Chest (in)</span>
+            <input type="number" min="18" max="54" id="size-chest-input" value="40" class="w-full px-3 py-2 rounded-lg border border-stone-200 dark:border-zinc-800 bg-[#FBF9F6] dark:bg-zinc-900 tabular-nums" />
+          </label>
+          <label class="space-y-1">
+            <span class="text-stone-600 dark:text-zinc-400">Waist (in)</span>
+            <input type="number" min="16" max="48" id="size-waist-input" value="32" class="w-full px-3 py-2 rounded-lg border border-stone-200 dark:border-zinc-800 bg-[#FBF9F6] dark:bg-zinc-900 tabular-nums" />
+          </label>
+        </div>
+
+        <!-- RECOMMENDED SIZE OUTPUT BAR -->
+        <div class="p-4 rounded-xl bg-[#F2EFE9] dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-0.5">
+            <p id="recommended-fit-caption" class="text-xs text-stone-600 dark:text-zinc-400">Recommended Adult Fit · Chest 40" · Waist 32"</p>
+            <p id="recommended-size-output" class="text-xl font-semibold text-[#2F4F42] dark:text-[#9DC3B2] tabular-nums">Size M</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="reset-size-guide-btn" class="px-3 py-2 text-xs font-medium rounded-lg border border-stone-300 dark:border-zinc-700 text-stone-700 dark:text-zinc-300 hover:bg-white dark:hover:bg-zinc-800 cursor-pointer">Reset Chart</button>
+            <button type="button" id="apply-size-guide-btn" class="px-4 py-2 text-xs font-medium rounded-lg bg-[#2F4F42] text-white hover:bg-[#253F35] dark:bg-[#9DC3B2] dark:text-zinc-950 cursor-pointer">Show Matching Outfits</button>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE CLICK-TO-SELECT SIZE CHART TABLE -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold text-stone-800 dark:text-stone-200">Interactive Size Chart (Click any row to select)</span>
+            <span class="text-stone-500 dark:text-zinc-400">Measurements in inches</span>
+          </div>
+          <div class="overflow-x-auto rounded-xl border border-stone-200 dark:border-zinc-800">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="bg-[#F2EFE9]/80 dark:bg-zinc-900 border-b border-stone-200 dark:border-zinc-800 text-stone-500 dark:text-zinc-400">
+                  <th class="py-2.5 px-3">Size</th>
+                  <th class="py-2.5 px-3">Chest (in)</th>
+                  <th class="py-2.5 px-3">Waist (in)</th>
+                  <th class="py-2.5 px-3">Height / Weight</th>
+                  <th class="py-2.5 px-3">Age Group</th>
+                  <th class="py-2.5 px-3 text-right">Outfits</th>
+                </tr>
+              </thead>
+              <tbody id="size-chart-tbody" class="divide-y divide-stone-100 dark:divide-zinc-800 tabular-nums text-stone-700 dark:text-zinc-300"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- MATCHING PRODUCTS DISPLAY FOR SELECTED SIZE -->
+        <div class="space-y-3 pt-1">
+          <div class="flex items-center justify-between">
+            <h4 id="size-matches-heading" class="text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-zinc-400">Matching Outfits in Selected Size</h4>
+            <span id="size-matches-count" class="text-xs font-mono-code text-stone-500 dark:text-zinc-400 tabular-nums"></span>
+          </div>
+          <div id="size-matches-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3D STUDIO & AI MODEL ZOOM MODAL (Amazon / Flipkart Style 3D Tilt + Zoom In / Out) -->
+    <div id="product-zoom-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm items-center justify-center p-3 sm:p-6">
+      <div id="product-zoom-card" class="w-full max-w-5xl max-h-[92vh] overflow-y-auto rounded-2xl border border-stone-200 dark:border-zinc-800 bg-[#FBF9F6] dark:bg-[#101214] shadow-2xl grid grid-cols-1 lg:grid-cols-12">
+        <div class="lg:col-span-7 bg-[#121316] text-white p-4 sm:p-5 flex flex-col justify-between gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="inline-flex items-center gap-1 p-1 rounded-lg bg-white/10">
+              <button type="button" id="zoom-mode-product-btn" class="px-3 py-1 text-xs font-medium rounded-md cursor-pointer bg-white text-zinc-950">Garment Studio</button>
+              <button type="button" id="zoom-mode-model-btn" class="px-3 py-1 text-xs font-medium rounded-md cursor-pointer text-stone-300 hover:text-white">AI Model Display</button>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" id="zoom-3d-toggle-btn" class="px-2.5 py-1 text-[11px] font-medium rounded-md border border-white/25 bg-white/10 text-white cursor-pointer">3D Effect: On</button>
+              <button type="button" id="close-zoom-modal-btn" class="lg:hidden px-2.5 py-1 text-xs rounded-md bg-white/15 text-white cursor-pointer">Close</button>
+            </div>
+          </div>
+
+          <div id="zoom-stage-viewport" class="zoom-stage-viewport relative aspect-[4/3] w-full rounded-xl overflow-hidden bg-[#0A0B0C] border border-white/10 select-none flex items-center justify-center">
+            <div id="zoom-stage-transform" class="zoom-stage-transform w-full h-full flex items-center justify-center relative">
+              <img
+                id="zoom-modal-image"
+                src=""
+                alt=""
+                referrerpolicy="no-referrer"
+                draggable="false"
+                class="w-full h-full object-contain pointer-events-none select-none"
+              />
+              <div id="zoom-stage-glare" class="product-3d-glare absolute inset-0"></div>
+            </div>
+            <div id="zoom-badge-overlay" class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-black/65 backdrop-blur-xs text-[11px] font-medium text-stone-200 pointer-events-none">
+              Move cursor for 3D · Scroll or drag to inspect fabric
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <button type="button" id="zoom-out-btn" aria-label="Zoom out" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white/10 hover:bg-white/20 text-white cursor-pointer">-</button>
+              <input type="range" id="zoom-range-slider" min="100" max="320" step="10" value="100" aria-label="Zoom level" class="w-28 sm:w-36 accent-[#9DC3B2] cursor-pointer" />
+              <button type="button" id="zoom-in-btn" aria-label="Zoom in" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white/10 hover:bg-white/20 text-white cursor-pointer">+</button>
+              <span id="zoom-level-label" class="font-mono-code text-xs text-stone-300 tabular-nums w-11 text-center">1.0x</span>
+              <button type="button" id="zoom-reset-btn" class="px-2.5 py-1.5 text-[11px] rounded-lg border border-white/20 text-stone-200 hover:bg-white/10 cursor-pointer">Reset</button>
+            </div>
+            <div id="zoom-thumbs-row" class="flex items-center gap-2"></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 p-5 sm:p-6 flex flex-col justify-between gap-5">
+          <div class="space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <div class="space-y-1">
+                <p id="zoom-meta-line" class="text-[11px] uppercase tracking-wider text-stone-500 dark:text-zinc-400"></p>
+                <h2 id="zoom-product-title" class="font-display text-2xl sm:text-3xl font-semibold text-stone-900 dark:text-stone-100 leading-tight"></h2>
+                <p id="zoom-sku-line" class="font-mono-code text-[11px] text-stone-500 dark:text-zinc-400"></p>
+              </div>
+              <button type="button" id="close-zoom-modal-desktop-btn" class="hidden lg:inline-flex px-3 py-1.5 text-xs font-medium rounded-lg border border-stone-300 dark:border-zinc-700 text-stone-600 dark:text-zinc-300 hover:bg-stone-100 dark:hover:bg-zinc-800 cursor-pointer shrink-0">Close</button>
+            </div>
+
+            <div class="flex items-baseline gap-3">
+              <span id="zoom-price-text" class="text-2xl font-semibold tabular-nums text-stone-900 dark:text-stone-100"></span>
+              <span id="zoom-mrp-text" class="text-sm line-through tabular-nums text-stone-400"></span>
+              <span id="zoom-avail-badge" class="text-[11px] font-medium px-2 py-0.5 rounded bg-[#2F4F42]/10 text-[#2F4F42] dark:bg-[#9DC3B2]/15 dark:text-[#9DC3B2]"></span>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-[#F2EFE9] dark:bg-zinc-900/70 border border-stone-200 dark:border-zinc-800 space-y-1.5 text-xs">
+              <p><strong class="text-stone-800 dark:text-stone-200">Fabric &amp; Craft:</strong> <span id="zoom-fabric-text" class="text-stone-600 dark:text-zinc-400"></span></p>
+              <p><strong class="text-stone-800 dark:text-stone-200">Fit Profile:</strong> <span id="zoom-fit-text" class="text-stone-600 dark:text-zinc-400"></span></p>
+            </div>
+
+            <div class="space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-medium text-stone-700 dark:text-zinc-300">Select Size</span>
+                <span id="zoom-stock-hint" class="font-mono-code text-[11px] text-stone-500 dark:text-zinc-400"></span>
+              </div>
+              <div id="zoom-size-options" class="flex flex-wrap gap-2"></div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-stone-200 dark:border-zinc-800 space-y-2.5">
+            <div id="zoom-action-row" class="flex items-center gap-2.5"></div>
+            <a id="zoom-wa-link" href="#" target="_blank" rel="noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 py-2 text-xs font-medium rounded-lg border border-stone-300 dark:border-zinc-700 text-stone-700 dark:text-zinc-300 hover:border-[#2F4F42] dark:hover:border-[#9DC3B2]">
+              Ask about Fit &amp; Sizing on WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SHOPPING BAG DRAWER (no CSS display conflict: ShopUtils.toggleOverlay handles hidden/flex) -->
+    <div id="bag-drawer-overlay" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs justify-end">
+      <div class="w-full max-w-md bg-[#FBF9F6] dark:bg-[#0D0E10] text-stone-900 dark:text-stone-100 h-full flex flex-col border-l border-stone-200 dark:border-zinc-800 shadow-2xl">
+        <div class="px-5 py-4 border-b border-stone-200 dark:border-zinc-800 flex items-center justify-between">
+          <div>
+            <h2 class="text-base font-semibold">Your Shopping Bag (<span id="drawer-bag-count">0</span>)</h2>
+            <p class="text-xs text-stone-500 dark:text-zinc-400">Pricing &amp; instant WhatsApp order — no account login needed</p>
+          </div>
+          <button type="button" id="close-bag-btn" class="px-2.5 py-1.5 text-xs rounded-lg text-stone-500 hover:bg-stone-200/60 dark:hover:bg-zinc-800 cursor-pointer">Close</button>
+        </div>
+        <div id="bag-drawer-body" class="flex-1 overflow-y-auto p-5 space-y-5"></div>
+      </div>
+    </div>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/shop.js"></script>
+  </body>
+</html>

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Owner Login &amp; Shop Desk — Twist by Mudasir</title>
+    <meta
+      name="description"
+      content="Twist by Mudasir Owner Login and Management Desk for orders, WhatsApp customer chat, refund receipts, catalog, and store billing."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/index.css" />
+  </head>
+  <body class="min-h-screen flex flex-col bg-[#FBF9F6] text-[#1C1B18] dark:bg-[#090A0B] dark:text-[#EDEAE4] antialiased transition-colors">
+
+    <!-- ====================================================================== -->
+    <!-- OWNER TOP NAVIGATION BAR                                               -->
+    <!-- ====================================================================== -->
+    <header class="sticky top-0 z-40 border-b border-stone-200 dark:border-zinc-800 bg-[#FBF9F6]/95 dark:bg-[#090A0B]/95 backdrop-blur-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+        <a
+          href="/owner.html"
+          id="owner-brand-name"
+          class="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0"
+        >
+          <img
+            src="/assets/aistudio/WhatsApp_Image_2026-12-12_at_10.05.02_AM_f5b725db.jpeg"
+            alt="Twist by Mudasir Clothing Store Logo"
+            class="h-10 w-10 rounded-full object-cover border border-stone-300 dark:border-zinc-700 bg-black shrink-0"
+          />
+          <span id="owner-brand-text" class="font-display text-xl sm:text-2xl font-semibold tracking-tight text-stone-900 dark:text-stone-100">
+            Twist by Mudasir
+          </span>
+        </a>
+
+        <nav id="owner-desktop-nav" class="hidden items-center gap-6 text-sm font-medium text-stone-600 dark:text-zinc-400">
+          <button type="button" data-owner-tab="orders" class="owner-tab-btn py-1 whitespace-nowrap shrink-0 cursor-pointer">Orders</button>
+          <button type="button" data-owner-tab="whatsapp" class="owner-tab-btn py-1 whitespace-nowrap shrink-0 cursor-pointer">WhatsApp Chat</button>
+          <button type="button" data-owner-tab="catalog" class="owner-tab-btn py-1 whitespace-nowrap shrink-0 cursor-pointer">Catalog &amp; Stock</button>
+          <button type="button" data-owner-tab="billing" class="owner-tab-btn py-1 whitespace-nowrap shrink-0 cursor-pointer">Store Billing</button>
+        </nav>
+
+        <div class="shrink-0">
+          <button
+            type="button"
+            id="owner-logout-btn"
+            class="hidden items-center gap-1.5 px-4 py-2 text-xs font-medium rounded-lg border border-stone-300 dark:border-zinc-700 text-stone-800 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-zinc-900 transition-colors whitespace-nowrap cursor-pointer"
+          >
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+            <span>Log Out</span>
+          </button>
+          <a
+            id="owner-top-store-link"
+            href="/index.html"
+            class="inline-flex items-center px-4 py-2 text-xs font-medium rounded-lg border border-stone-300 dark:border-zinc-700 text-stone-800 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-zinc-900 transition-colors whitespace-nowrap"
+          >
+            Storefront
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- UTILITY BAR -->
+    <div class="border-b border-stone-200/80 dark:border-zinc-800/80 bg-[#F2EFE9]/60 dark:bg-[#101214]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-4">
+        <div id="owner-mobile-nav" class="hidden md:hidden items-center gap-2 overflow-x-auto">
+          <button type="button" data-owner-tab="orders" class="owner-tab-mobile px-2.5 py-1 text-xs font-medium rounded whitespace-nowrap shrink-0 cursor-pointer">Orders</button>
+          <button type="button" data-owner-tab="whatsapp" class="owner-tab-mobile px-2.5 py-1 text-xs font-medium rounded whitespace-nowrap shrink-0 cursor-pointer">WhatsApp</button>
+          <button type="button" data-owner-tab="catalog" class="owner-tab-mobile px-2.5 py-1 text-xs font-medium rounded whitespace-nowrap shrink-0 cursor-pointer">Catalog</button>
+          <button type="button" data-owner-tab="billing" class="owner-tab-mobile px-2.5 py-1 text-xs font-medium rounded whitespace-nowrap shrink-0 cursor-pointer">Billing</button>
+        </div>
+
+        <p class="hidden md:block text-xs text-stone-500 dark:text-zinc-400">
+          Shop Owner Panel · Manage orders, chat with customers, update prices &amp; stock
+        </p>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <a
+            href="/index.html"
+            class="px-3 py-1 text-xs font-medium rounded-md border border-stone-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-stone-700 dark:text-zinc-200 hover:border-stone-400 whitespace-nowrap"
+          >
+            Customer Storefront
+          </a>
+          <a
+            href="/policy.html"
+            class="px-3 py-1 text-xs font-medium rounded-md border border-stone-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-stone-700 dark:text-zinc-200 hover:border-stone-400 whitespace-nowrap"
+          >
+            Policy
+          </a>
+          <button
+            type="button"
+            id="theme-toggle-btn"
+            class="px-3 py-1 text-xs font-medium rounded-md border border-stone-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-stone-700 dark:text-zinc-200 hover:border-stone-400 cursor-pointer whitespace-nowrap"
+          >
+            <span id="theme-label">Dark</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================================================== -->
+    <!-- MAIN WORKSPACE (LOGIN OR OWNER DASHBOARD)                              -->
+    <!-- ====================================================================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+
+      <!-- LOGIN VIEW -->
+      <section id="owner-login-view" class="max-w-md mx-auto py-8">
+        <div class="rounded-xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-[#121416] p-6 sm:p-8 space-y-6">
+          <div class="space-y-1.5">
+            <p class="text-xs font-medium tracking-wider uppercase text-[#2F4F42] dark:text-[#9DC3B2]">Shop Owner Portal</p>
+            <h1 class="font-display text-3xl font-semibold text-stone-900 dark:text-stone-100">Owner Login</h1>
+            <p class="text-xs text-stone-600 dark:text-zinc-400 leading-relaxed">
+              Sign in with your business WhatsApp number and 4-digit owner PIN to check orders, message customers on WhatsApp, update prices, or send refund receipts.
+            </p>
+          </div>
+
+          <form id="owner-login-form" class="space-y-4">
+            <label class="block space-y-1.5 text-xs">
+              <span class="font-medium text-stone-700 dark:text-zinc-300">Owner WhatsApp Number</span>
+              <input
+                type="tel"
+                id="login-phone"
+                value="919820114455"
+                placeholder="919820114455"
+                class="w-full px-3.5 py-2.5 text-sm font-mono-code rounded-lg border border-stone-200 dark:border-zinc-800 bg-[#FBF9F6] dark:bg-zinc-900"
+              />
+            </label>
+
+            <label class="block space-y-1.5 text-xs">
+              <span class="font-medium text-stone-700 dark:text-zinc-300">4-Digit Owner PIN</span>
+              <input
+                type="password"
+                id="login-pin"
+                value="2026"
+                placeholder="Enter PIN (default 2026)"
+                class="w-full px-3.5 py-2.5 text-sm font-mono-code rounded-lg border border-stone-200 dark:border-zinc-800 bg-[#FBF9F6] dark:bg-zinc-900"
+              />
+            </label>
+
+            <div id="login-error" class="hidden p-3 rounded-lg border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/30 text-xs text-red-700 dark:text-red-300"></div>
+
+            <div class="flex items-center gap-2.5 pt-1">
+              <button
+                type="submit"
+                id="login-submit-btn"
+                class="flex-1 py-2.5 px-4 text-xs font-medium rounded-lg bg-[#2F4F42] text-white hover:bg-[#253F35] dark:bg-[#9DC3B2] dark:text-zinc-950 cursor-pointer"
+              >
+                Open Owner Desk
+              </button>
+              <a
+                href="/index.html"
+                class="px-4 py-2.5 text-xs font-medium rounded-lg border border-stone-300 dark:border-zinc-700 hover:bg-stone-100 dark:hover:bg-zinc-800"
+              >
+                Back
+              </a>
+            </div>
+          </form>
+
+          <p class="text-[11px] text-stone-500 dark:text-zinc-400">
+            Default test access: Phone <span class="font-mono-code">919820114455</span> · PIN <span class="font-mono-code">2026</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- OWNER DASHBOARD CONTENT -->
+      <section id="owner-dashboard-view" class="hidden"></section>
+    </main>
+
+    <!-- DUAL-SIDE REFUND RECEIPT MODAL (no CSS display conflict: ShopUtils.toggleOverlay handles hidden/flex) -->
+    <div id="refund-modal-overlay" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-xs items-center justify-center p-4 overflow-y-auto">
+      <div id="refund-modal-card" class="w-full max-w-2xl rounded-xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-[#121416] text-stone-900 dark:text-stone-100 overflow-hidden shadow-2xl my-auto"></div>
+    </div>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/owner.js"></script>
+  </body>
+</html>
